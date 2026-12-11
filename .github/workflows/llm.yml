@@ -1,0 +1,43 @@
+name: hello-llm
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        id: oidc
+        with:
+          script: |
+            // The default audience is the repository owner URL, e.g.
+            // https://github.com/making. If the console uses a dedicated
+            // audience, pass it explicitly: core.getIDToken('llm-token-console')
+            core.setOutput('token', await core.getIDToken())
+
+      - name: Exchange the GitHub OIDC token for an LLM token
+        env:
+          CONSOLE_URL: ${{ secrets.CONSOLE_URL }}
+        run: |
+          RESPONSE=$(curl -sS -X POST "$CONSOLE_URL/api/token-exchange" \
+            -H "Authorization: Bearer ${{ steps.oidc.outputs.token }}")
+          echo "$RESPONSE" | jq -e '.access_token' > /dev/null
+          echo "LLM_TOKEN=$(echo "$RESPONSE" | jq -r .access_token)" >> "$GITHUB_ENV"
+
+      - name: Call the LLM API
+        env:
+          API_URL: ${{ secrets.API_URL }}
+        run: |
+          MODEL=$(curl -sS "$API_URL/v1/models" \
+            -H "Authorization: Bearer $LLM_TOKEN" | jq -r '.data[0].id')
+          curl -sS "$API_URL/v1/chat/completions" \
+            -H "Authorization: Bearer $LLM_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello!\"}]}"
