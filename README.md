@@ -43,7 +43,7 @@ Trigger it manually:
 ## Claude Code
 
 `.github/workflows/claude.yml` calls the reusable
-[`claude-code.yaml`](https://github.com/categolj/workflows/blob/main/.github/workflows/claude-code.yaml)
+[`claude-code-with-local-llm.yaml`](https://github.com/categolj/workflows/blob/main/.github/workflows/claude-code-with-local-llm.yaml)
 workflow. Trigger it manually with a prompt:
 
 - Actions tab: select `claude` and click "Run workflow".

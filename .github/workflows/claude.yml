@@ -10,7 +10,7 @@ on:
 
 jobs:
   claude:
-    uses: categolj/workflows/.github/workflows/claude-code.yaml@main
+    uses: categolj/workflows/.github/workflows/claude-code-with-local-llm.yaml@main
     with:
       prompt: ${{ inputs.prompt }}
     secrets:
