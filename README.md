@@ -48,5 +48,5 @@ prompt:
 - Actions tab: select `claude` and click "Run workflow".
 - CLI: `gh workflow run claude.yml -f prompt="Explain this repository"`
 
-The workflow installs `@anthropic-ai/claude-code`, sets the Anthropic-compatible environment
-variables from the console's Claude Code sample, and runs `claude -p "$PROMPT"`.
+The workflow installs Claude Code with the native installer, sets the Anthropic-compatible
+environment variables from the console's Claude Code sample, and runs `claude -p "$PROMPT"`.
