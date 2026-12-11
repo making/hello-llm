@@ -42,13 +42,14 @@ Trigger it manually:
 
 ## Claude Code
 
-`.github/workflows/claude.yml` runs Claude Code with the exchanged token. Trigger it manually with a
-prompt:
+`.github/workflows/claude.yml` calls the reusable
+[`claude-code.yaml`](https://github.com/categolj/workflows/blob/main/.github/workflows/claude-code.yaml)
+workflow. Trigger it manually with a prompt:
 
 - Actions tab: select `claude` and click "Run workflow".
 - CLI: `gh workflow run claude.yml -f prompt="Explain this repository"`
 
-The workflow installs Claude Code with the native installer, sets the Anthropic-compatible
+The reusable workflow installs Claude Code with the native installer, sets the Anthropic-compatible
 environment variables from the console's Claude Code sample, and runs `claude -p "$PROMPT"` with
 `acceptEdits` and the `Read`, `Write`, `Edit`, `git` and `gh` tools allowed. It has
 `contents: write` and `pull-requests: write`, so Claude Code can create a branch, push it and open a
