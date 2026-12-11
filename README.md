@@ -34,4 +34,8 @@ dedicated audience, change `core.getIDToken()` in `.github/workflows/llm.yml` to
 
 ## Run
 
-Push to `main`, or run the `hello-llm` workflow manually from the Actions tab.
+Push to `main`, or trigger it manually:
+
+- Actions tab: select `hello-llm` and click "Run workflow". The optional `message` input is sent to
+  the LLM.
+- CLI: `gh workflow run llm.yml -f message="Hello from gh"`

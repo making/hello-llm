@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      message:
+        description: Message to send to the LLM
+        required: false
+        default: Hello!
 
 permissions:
   id-token: write
@@ -34,10 +39,13 @@ jobs:
       - name: Call the LLM API
         env:
           API_URL: ${{ secrets.API_URL }}
+          MESSAGE: ${{ inputs.message || 'Hello!' }}
         run: |
           MODEL=$(curl -sS "$API_URL/v1/models" \
             -H "Authorization: Bearer $LLM_TOKEN" | jq -r '.data[0].id')
-          curl -sS "$API_URL/v1/chat/completions" \
-            -H "Authorization: Bearer $LLM_TOKEN" \
-            -H "Content-Type: application/json" \
-            -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello!\"}]}" | jq .
+          jq -n --arg model "$MODEL" --arg message "$MESSAGE" \
+            '{model: $model, messages: [{role: "user", content: $message}]}' \
+            | curl -sS "$API_URL/v1/chat/completions" \
+                -H "Authorization: Bearer $LLM_TOKEN" \
+                -H "Content-Type: application/json" \
+                -d @- | jq .
