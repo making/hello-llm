@@ -10,7 +10,8 @@ on:
 
 permissions:
   id-token: write
-  contents: read
+  contents: write
+  pull-requests: write
 
 jobs:
   claude:
@@ -45,6 +46,7 @@ jobs:
         env:
           API_URL: ${{ secrets.API_URL }}
           PROMPT: ${{ inputs.prompt }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           unset ANTHROPIC_API_KEY
           MODEL=$(curl -sS "$API_URL/v1/models" \
@@ -61,4 +63,8 @@ jobs:
           export CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK=1
           export CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000
           export CLAUDE_CODE_EFFORT_LEVEL=low
-          claude -p "$PROMPT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          claude -p "$PROMPT" \
+            --permission-mode acceptEdits \
+            --allowedTools "Read,Write,Edit,Bash(git:*),Bash(gh:*)"

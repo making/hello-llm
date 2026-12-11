@@ -49,4 +49,10 @@ prompt:
 - CLI: `gh workflow run claude.yml -f prompt="Explain this repository"`
 
 The workflow installs Claude Code with the native installer, sets the Anthropic-compatible
-environment variables from the console's Claude Code sample, and runs `claude -p "$PROMPT"`.
+environment variables from the console's Claude Code sample, and runs `claude -p "$PROMPT"` with
+`acceptEdits` and the `Read`, `Write`, `Edit`, `git` and `gh` tools allowed. It has
+`contents: write` and `pull-requests: write`, so Claude Code can create a branch, push it and open a
+pull request.
+
+A pull request created with `GITHUB_TOKEN` does not trigger other workflows. Use a personal access
+token or a GitHub App token if the pull request must run CI.
