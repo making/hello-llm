@@ -13,7 +13,7 @@ jobs:
   hello:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v8
         id: oidc
         with:
           script: |
@@ -40,4 +40,4 @@ jobs:
           curl -sS "$API_URL/v1/chat/completions" \
             -H "Authorization: Bearer $LLM_TOKEN" \
             -H "Content-Type: application/json" \
-            -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello!\"}]}"
+            -d "{\"model\":\"$MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello!\"}]}" | jq .
