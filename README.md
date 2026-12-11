@@ -27,14 +27,14 @@ llm-token.exchange.roles[github-making].ttl: 10m
 llm-token.exchange.roles[github-making].route: cicd
 ```
 
-The workflow runs on a push to `main` or on manual dispatch. It requests the default GitHub OIDC
-audience, which is the repository owner URL (`https://github.com/making`). If the console uses a
-dedicated audience, change `core.getIDToken()` in `.github/workflows/llm.yml` to
-`core.getIDToken('llm-token-console')` and update `bound-audiences` accordingly.
+The workflow runs on manual dispatch. It requests the default GitHub OIDC audience, which is the
+repository owner URL (`https://github.com/making`). If the console uses a dedicated audience, change
+`core.getIDToken()` in `.github/workflows/llm.yml` to `core.getIDToken('llm-token-console')` and
+update `bound-audiences` accordingly.
 
 ## Run
 
-Push to `main`, or trigger it manually:
+Trigger it manually:
 
 - Actions tab: select `hello-llm` and click "Run workflow". The optional `message` input is sent to
   the LLM.
