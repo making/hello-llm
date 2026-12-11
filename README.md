@@ -1,7 +1,7 @@
 # hello-llm
 
-A minimal GitHub Actions sample that exchanges a GitHub OIDC token for a short-lived LLM token and
-calls the LLM API.
+A minimal GitHub Actions sample that exchanges a GitHub OIDC token for a short-lived LLM token from
+[llm-token-console](https://github.com/making/llm-token-console) and calls the LLM API.
 
 ## Setup
 
@@ -9,7 +9,7 @@ Set these repository secrets:
 
 | Secret | Value |
 |---|---|
-| `CONSOLE_URL` | Base URL of the llm-token-console, e.g. `https://llm-token.example.com` |
+| `CONSOLE_URL` | Base URL of [llm-token-console](https://github.com/making/llm-token-console), e.g. `https://llm-token.example.com` |
 | `API_URL` | Base URL of the LLM API, e.g. `https://llm.example.com` |
 
 The console must trust this repository. For example:
