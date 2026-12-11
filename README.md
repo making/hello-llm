@@ -39,3 +39,14 @@ Trigger it manually:
 - Actions tab: select `hello-llm` and click "Run workflow". The optional `message` input is sent to
   the LLM.
 - CLI: `gh workflow run llm.yml -f message="Hello from gh"`
+
+## Claude Code
+
+`.github/workflows/claude.yml` runs Claude Code with the exchanged token. Trigger it manually with a
+prompt:
+
+- Actions tab: select `claude` and click "Run workflow".
+- CLI: `gh workflow run claude.yml -f prompt="Explain this repository"`
+
+The workflow installs `@anthropic-ai/claude-code`, sets the Anthropic-compatible environment
+variables from the console's Claude Code sample, and runs `claude -p "$PROMPT"`.
